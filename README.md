@@ -21,9 +21,9 @@ The following diagram represents the real-time flow of security logs from firewa
 
 ```mermaid
 flowchart LR
-    A[🔥 pfSense<br/>Snort IDS/IPS] -->|Logs (Syslog)| B[📦 Graylog<br/>Processing]
-    B -->|Indexed Data| C[💾 Elasticsearch]
-    C -->|Queries| D[📊 Grafana]
+    A["pfSense + Snort IDS/IPS"] -->|Syslog Logs| B["Graylog Processing"]
+    B -->|Indexed Data| C["Elasticsearch"]
+    C -->|Queries| D["Grafana Dashboard"]
 
     classDef source fill:#111827,color:#fff
     classDef process fill:#1d4ed8,color:#fff
