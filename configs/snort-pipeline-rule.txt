@@ -1,0 +1,26 @@
+rule "parse snort alert message"
+when
+  has_field("message") &&
+  contains(to_string($message.message), "[Classification:")
+then
+  let msg = to_string($message.message);
+
+  let m = regex(
+    "\\[(\\d+):(\\d+):(\\d+)\\]\\s+(.*?)\\s+\\[Classification:\\s+(.*?)\\]\\s+\\[Priority:\\s+(\\d+)\\]\\s+\\{([^}]+)\\}\\s+(\\d+\\.\\d+\\.\\d+\\.\\d+):(\\d+)\\s+->\\s+(\\d+\\.\\d+\\.\\d+\\.\\d+):(\\d+)",
+    msg
+  );
+
+  if (is_not_null(m)) {
+    set_field("gid", to_long(m["1"]));
+    set_field("sid", to_long(m["2"]));
+    set_field("rev", to_long(m["3"]));
+    set_field("alert_msg", m["4"]);
+    set_field("classification", m["5"]);
+    set_field("priority", to_long(m["6"]));
+    set_field("protocol", m["7"]);
+    set_field("src_ip", m["8"]);
+    set_field("src_port", to_long(m["9"]));
+    set_field("dest_ip", m["10"]);
+    set_field("dest_port", to_long(m["11"]));
+  }
+end
